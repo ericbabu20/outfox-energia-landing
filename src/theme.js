@@ -12,6 +12,37 @@ export const glassSx = {
   boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 0 18px rgba(255, 255, 255, 0.04)",
 };
 
+/**
+ * The landing page purple. The brand violet (#7100f1, the "o" in the logo) is too dark and flat to carry buttons on
+ * the dark page, so buttons use a lighter-to-deeper gradient with a soft light edge and glow. White text keeps at least
+ * 4.5:1 contrast across the whole gradient. The same values are in features/hero/hero.css (--purple-*).
+ */
+export const purpleFill = "linear-gradient(180deg, #8445ff 0%, #6a14e8 100%)";
+export const purpleFillHover = "linear-gradient(180deg, #8d52ff 0%, #7020f0 100%)";
+export const purpleFillPressed = "linear-gradient(180deg, #6a14e8 0%, #5a0fd0 100%)";
+export const purpleEdge = "rgba(255, 255, 255, 0.22)";
+const purpleGlow = "0 6px 18px -6px rgba(132, 69, 255, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28)";
+const purpleGlowHover = "0 8px 22px -6px rgba(132, 69, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.34)";
+
+/** A solid purple call-to-action button. */
+export const purpleButtonSx = {
+  color: "#fff",
+  background: purpleFill,
+  border: `1px solid ${purpleEdge}`,
+  boxShadow: purpleGlow,
+  transition: "box-shadow 200ms ease, filter 200ms ease",
+  "&:hover": { background: purpleFillHover, boxShadow: purpleGlowHover },
+  "&:active": { background: purpleFillPressed, boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.28)" },
+};
+
+/** The selected segment of a switch (usage level, ES / EN). */
+export const purpleSelectedSx = {
+  color: "#fff",
+  background: purpleFill,
+  boxShadow: "0 2px 10px -2px rgba(132, 69, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+  "&:hover": { background: purpleFillHover },
+};
+
 const globalCss = `
   @font-face {
     font-family: "DM Sans";
@@ -34,7 +65,10 @@ const globalCss = `
     font-style: normal;
     font-display: swap;
   }
-  html { color-scheme: dark; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     min-height: 100dvh;
     background-color: #15111e;
@@ -56,61 +90,31 @@ const globalCss = `
     html.motion .lead,
     html.motion .hero-fox,
     html.motion .hero-logo,
-    html.motion .hair,
-    html.motion .status {
+    html.motion .hair {
       opacity: 0;
     }
+    .hotspot-dot::after {
+      animation: hotspot-ring 2.2s ease-out infinite;
+    }
+    .explain-text {
+      animation: explain-in 320ms ease-out both;
+    }
     html.motion .line span { transform: translateY(108%); }
-    html.motion .status.is-in {
-      animation: status-in 480ms cubic-bezier(0.16, 1, 0.3, 1) 570ms both;
-    }
-    html.motion .status::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background-image: linear-gradient(
-        105deg,
-        transparent 38%,
-        rgba(113, 0, 241, 0.05) 46%,
-        rgba(196, 160, 255, 0.42) 50%,
-        rgba(113, 0, 241, 0.05) 54%,
-        transparent 62%
-      );
-      background-size: 240% 100%;
-      background-repeat: no-repeat;
-      animation: status-shimmer 4s linear infinite;
-    }
-    html.motion .status-dot::after {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      border: 1.5px solid #7100f1;
-      animation: status-ring 2s ease-out infinite;
-    }
   }
-  @keyframes status-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes status-ring {
+  @keyframes hotspot-ring {
     0% { opacity: 0.7; transform: scale(1); }
-    70%, 100% { opacity: 0; transform: scale(2.6); }
+    70%, 100% { opacity: 0; transform: scale(1.9); }
   }
-  @keyframes status-shimmer {
-    0% { background-position: 130% 0; }
-    42% { background-position: -40% 0; }
-    100% { background-position: -40% 0; }
+  @keyframes explain-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 `;
 
 export const theme = createTheme({
   palette: {
     mode: "dark",
-    primary: { main: "#7100f1" },
+    primary: { main: "#8445ff", light: "#a47bff", dark: "#6a14e8", contrastText: "#fff" },
     secondary: { main: "#9ff0ec" },
     background: { default: "#15111e", paper: "#17161c" },
     text: { primary: "#ffffff", secondary: "#b9b8bb" },

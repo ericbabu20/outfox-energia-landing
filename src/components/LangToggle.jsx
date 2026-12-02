@@ -1,10 +1,16 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { fluidU, glassSx } from "../theme";
+import { fluidU, glassSx, purpleSelectedSx } from "../theme";
 
 const options = ["es", "en"];
 
+/**
+ * ES / EN switch.
+ * tone "legal": legal pages. tone "home": purple selection. tone "scene": the home hero, where colours follow
+ * the day / night CSS variables (--nav, --bar-h, --u) set in features/hero/hero.css.
+ */
 export function LangToggle({ locale, label, onSelect, tone = "legal" }) {
+  const scene = tone === "scene";
   return (
     <Box
       className="lang pill glass rise"
@@ -12,11 +18,19 @@ export function LangToggle({ locale, label, onSelect, tone = "legal" }) {
       aria-label={label}
       sx={{
         ...glassSx,
+        ...(scene && {
+          bgcolor: "rgba(120, 132, 140, 0.34)",
+          border: "1px solid rgba(255, 255, 255, 0.2)",
+          boxShadow: "none",
+          backdropFilter: "blur(14px)",
+        }),
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        height: `max(48px, calc(63 * ${fluidU}))`,
-        p: "2px",
+        // 48px or more, so that after the 1px border and 1px padding the buttons keep their 44px touch height.
+        boxSizing: "border-box",
+        height: scene ? "var(--bar-h)" : `max(48px, calc(63 * ${fluidU}))`,
+        p: "1px",
         gap: "2px",
         borderRadius: 999,
         ml: tone === "home" ? "auto" : 0,
@@ -25,7 +39,11 @@ export function LangToggle({ locale, label, onSelect, tone = "legal" }) {
     >
       {options.map((option) => {
         const selected = option === locale;
-        const selectedBg = tone === "home" ? "#7100f1" : "rgba(255, 255, 255, 0.08)";
+        const idle = scene ? "var(--nav)" : "#b9b8bb";
+        const selectedSx =
+          tone === "legal"
+            ? { color: "#fff", bgcolor: "rgba(255, 255, 255, 0.08)", "&:hover": { bgcolor: "rgba(255, 255, 255, 0.08)" } }
+            : purpleSelectedSx;
         return (
           <Button
             key={option}
@@ -37,16 +55,15 @@ export function LangToggle({ locale, label, onSelect, tone = "legal" }) {
               if (!selected) onSelect(option);
             }}
             sx={{
-              minWidth: 44,
-              minHeight: 44,
+              minWidth: 52,
+              minHeight: 0,
               height: "100%",
-              px: "12px",
+              px: "14px",
               borderRadius: 999,
-              color: selected ? "#fff" : "#b9b8bb",
-              bgcolor: selected ? selectedBg : "transparent",
-              fontSize: `calc(18 * ${fluidU})`,
+              fontSize: scene ? "max(13px, calc(15 * var(--u)))" : `calc(18 * ${fluidU})`,
               fontWeight: 500,
-              "&:hover": { bgcolor: selected ? selectedBg : "rgba(255, 255, 255, 0.05)" },
+              ...(selected ? selectedSx : { color: idle, bgcolor: "transparent", "&:hover": { bgcolor: "rgba(255, 255, 255, 0.14)" } }),
+              "&:focus-visible": scene ? { outline: "2px solid var(--ink)", outlineOffset: 2 } : undefined,
             }}
           >
             {option.toUpperCase()}

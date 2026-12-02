@@ -15,8 +15,14 @@ const footerLinkSx = {
   textUnderlineOffset: "2px",
 };
 
-export function Footer({ locale, cookieSettings }) {
+/**
+ * `newTab`: open the legal pages in a new tab (the signup prototype does, so nothing typed is lost).
+ * `extraLinks`: more links after Privacidad, as `{ id, label, href?, external? }`.
+ * A link without an `href` is a placeholder: it is shown but does nothing yet.
+ */
+export function Footer({ locale, cookieSettings, newTab = false, extraLinks }) {
   const copy = messages[locale];
+  const tabProps = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <Stack
       className="footer"
@@ -27,23 +33,45 @@ export function Footer({ locale, cookieSettings }) {
         zIndex: 3,
         justifyContent: "center",
         alignItems: "center",
-        gap: `calc(8 * ${fluidU})`,
+        gap: extraLinks ? "4px 8px" : `calc(8 * ${fluidU})`,
         m: 0,
         width: "100%",
         flex: "none",
         color: "#b9b8bb",
-        fontSize: `calc(18 * ${fluidU})`,
-        flexWrap: { xs: "wrap", sm: "nowrap" },
+        fontSize: extraLinks ? 14 : `calc(18 * ${fluidU})`,
+        flexWrap: extraLinks ? "wrap" : { xs: "wrap", sm: "nowrap" },
         rowGap: "4px",
       }}
     >
       <span>{copy.footerRights}</span>
-      <Link component={RouterLink} to={legalNoticeHref(locale)} sx={footerLinkSx}>
+      <Link component={RouterLink} to={legalNoticeHref(locale)} sx={footerLinkSx} {...tabProps}>
         {copy.legalNotice}
       </Link>
-      <Link component={RouterLink} to={privacyHref(locale)} sx={footerLinkSx}>
+      <Link component={RouterLink} to={privacyHref(locale)} sx={footerLinkSx} {...tabProps}>
         {copy.privacy}
       </Link>
+      {extraLinks?.map((link) =>
+        link.href ? (
+          <Link
+            key={link.id}
+            href={link.href}
+            sx={footerLinkSx}
+            {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {link.label}
+          </Link>
+        ) : (
+          <Link
+            key={link.id}
+            href="#"
+            title={link.soon}
+            onClick={(event) => event.preventDefault()}
+            sx={footerLinkSx}
+          >
+            {link.label}
+          </Link>
+        ),
+      )}
       {cookieSettings && (
         <Link
           href="#cookie-settings"

@@ -7,16 +7,14 @@ export function usePageShell(page, locale) {
     body.dataset.locale = locale;
     body.classList.toggle("legal", page !== "home");
     documentElement.lang = locale;
+    // Only the home page plays the entrance animation. Without this, elements
+    // that wait for it (like the language toggle) stay invisible on other pages.
+    if (page !== "home") documentElement.classList.remove("motion");
 
-    const media = window.matchMedia("(max-width: 1024px)");
-    const syncOverflow = () => {
-      body.style.overflowX = page === "home" ? "hidden" : "";
-      body.style.overflowY = page === "home" && !media.matches ? "hidden" : "auto";
-    };
-    syncOverflow();
-    media.addEventListener("change", syncOverflow);
+    // The home page now scrolls (hero, then the sections below it); only sideways overflow is hidden.
+    body.style.overflowX = page === "home" ? "hidden" : "";
+    body.style.overflowY = "auto";
     return () => {
-      media.removeEventListener("change", syncOverflow);
       body.style.overflowX = "";
       body.style.overflowY = "";
     };
