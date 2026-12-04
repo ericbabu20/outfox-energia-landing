@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import { defaultTheme, themeCss } from "./styles/tokens";
 
 /** Viewport-height unit used by the hero type scale. */
 export const fluidU = "max(0.468px, 100dvh / 1455)";
@@ -43,6 +44,14 @@ export const purpleSelectedSx = {
   "&:hover": { background: purpleFillHover },
 };
 
+/** Development only: every placeholder (see src/lib/dev.jsx) gets a dashed orange outline, so none slips to production. */
+const devPlaceholderCss = `
+  [data-placeholder] {
+    outline: 2px dashed #ff8a00 !important;
+    outline-offset: 3px;
+  }
+`;
+
 const globalCss = `
   @font-face {
     font-family: "DM Sans";
@@ -65,7 +74,38 @@ const globalCss = `
     font-style: normal;
     font-display: swap;
   }
-  html { color-scheme: dark; scroll-behavior: smooth; }
+  ${themeCss()}
+  :root { --ox-font: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif; }
+  /* Everything on the home page below the hero uses Inter Tight (the hero keeps DM Sans). */
+  .ox-page,
+  .ox-page .MuiTypography-root,
+  .ox-page .MuiButton-root,
+  .ox-page input,
+  .ox-page select,
+  .ox-page button,
+  .ox-page textarea {
+    font-family: var(--ox-font);
+  }
+  .ox-statement-text {
+    margin: 0 auto;
+    text-align: center;
+    font-weight: 400;
+    font-size: clamp(20px, 2.8vw, 42px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+  @media (max-width: 820px) {
+    .ox-statement-text { font-size: 23px; max-width: 15em; }
+    .ox-statement-br { display: none; }
+  }
+  .ox-split-title { padding: 21vh 0 0 6.2vw; }
+  @media (max-width: 820px) {
+    .ox-split-title { padding: 16vh 20px 0 6vw; }
+  }
+  html { scroll-behavior: smooth; }
+  ${import.meta.env?.DEV ? devPlaceholderCss : ""}
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
@@ -81,7 +121,7 @@ const globalCss = `
     text-rendering: optimizeLegibility;
   }
   body[data-page="home"] {
-    background-color: #120c1c;
+    background-color: var(--ox-page-bg);
     background-image: none;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -111,14 +151,30 @@ const globalCss = `
   }
 `;
 
-export const theme = createTheme({
-  palette: {
-    mode: "dark",
+/** MUI palettes for the two themes. The visual values live in src/styles/tokens.js; these keep MUI's own parts in tune. */
+const palettes = {
+  dark: {
     primary: { main: "#8445ff", light: "#a47bff", dark: "#6a14e8", contrastText: "#fff" },
     secondary: { main: "#9ff0ec" },
     background: { default: "#15111e", paper: "#17161c" },
     text: { primary: "#ffffff", secondary: "#b9b8bb" },
     divider: "rgba(255, 255, 255, 0.16)",
+  },
+  light: {
+    primary: { main: "#0b1d3a", light: "#16305c", dark: "#07142a", contrastText: "#fff" },
+    secondary: { main: "#3d5ce0" },
+    background: { default: "#ffffff", paper: "#ffffff" },
+    text: { primary: "#0b1d3a", secondary: "#4a5b78" },
+    divider: "rgba(11, 29, 58, 0.12)",
+  },
+};
+
+/** The MUI theme for "dark" or "light". The home page switches between them (src/styles/ThemeMode.jsx). */
+export function createAppTheme(mode = defaultTheme) {
+  return createTheme({
+  palette: {
+    mode,
+    ...palettes[mode],
   },
   typography: {
     fontFamily: "Inter, sans-serif",
@@ -151,4 +207,7 @@ export const theme = createTheme({
       styleOverrides: globalCss,
     },
   },
-});
+  });
+}
+
+export const theme = createAppTheme("dark");

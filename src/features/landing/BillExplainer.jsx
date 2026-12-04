@@ -5,10 +5,11 @@ import { pricingAssumptions, tariffs, typicalPowerKw, usageLevels, defaultUsage 
 import { fmt, formatMoney, formatNumber } from "../../lib/format";
 import { estimateMonthly } from "../../lib/pricing";
 import { Reveal, Section, cardSx, focusRing, headingFont } from "./ui";
+import { tk } from "../../styles/tokens";
 
-const paper = "#f7f4fb";
-const ink = "#1b1626";
-const inkMuted = "#554b6b";
+const paper = "#ffffff";
+const ink = "#0b1d3a";
+const inkMuted = "#4a5b78";
 
 /** "Your bill, explained": a sample bill with tappable numbers, each explained in one sentence. */
 export function BillExplainer({ copy, locale }) {
@@ -31,7 +32,7 @@ export function BillExplainer({ copy, locale }) {
   const selectedIndex = ids.indexOf(selected);
 
   return (
-    <Section id="factura" title={c.title} lead={c.lead}>
+    <Section id="factura" title={c.title} lead={c.lead} tone="alt">
       <Box
         sx={{
           display: "grid",
@@ -49,12 +50,12 @@ export function BillExplainer({ copy, locale }) {
               color: ink,
               borderRadius: "14px",
               p: { xs: "18px 14px", sm: "28px 28px 22px" },
-              boxShadow: "0 28px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.4) inset",
+              boxShadow: "0 24px 60px rgba(11, 29, 58, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.4) inset",
               position: "relative",
             }}
           >
             <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-              <Typography sx={{ m: 0, fontFamily: headingFont, fontWeight: 700, fontSize: 20, letterSpacing: "-0.03em", color: "#5b00c4" }}>
+              <Typography sx={{ m: 0, fontFamily: headingFont, fontWeight: 700, fontSize: 20, letterSpacing: "-0.02em", color: "#2c47b8" }}>
                 {c.brand}
               </Typography>
               <Typography
@@ -63,8 +64,8 @@ export function BillExplainer({ copy, locale }) {
                   px: "10px",
                   py: "3px",
                   borderRadius: 999,
-                  bgcolor: "#ece3fb",
-                  color: "#4a1a99",
+                  bgcolor: "#eaf1ff",
+                  color: "#1d3a9e",
                   fontSize: 12.5,
                   fontWeight: 500,
                 }}
@@ -73,8 +74,8 @@ export function BillExplainer({ copy, locale }) {
               </Typography>
             </Box>
             <Box aria-hidden="true" sx={{ mt: "18px", display: "grid", gap: "8px" }}>
-              <Box sx={{ height: 10, width: "42%", borderRadius: 6, bgcolor: "#e3dcef" }} />
-              <Box sx={{ height: 10, width: "58%", borderRadius: 6, bgcolor: "#e3dcef" }} />
+              <Box sx={{ height: 10, width: "42%", borderRadius: 6, bgcolor: "#dfe6f2" }} />
+              <Box sx={{ height: 10, width: "58%", borderRadius: 6, bgcolor: "#dfe6f2" }} />
             </Box>
             <Typography sx={{ m: "16px 0 8px", color: inkMuted, fontSize: 14 }}>{fmt(c.period, vars)}</Typography>
 
@@ -88,7 +89,7 @@ export function BillExplainer({ copy, locale }) {
                   <Box
                     component="li"
                     key={id}
-                    sx={isTotal ? { mt: "8px", pt: "10px", borderTop: "2px dashed #cfc5e2" } : undefined}
+                    sx={isTotal ? { mt: "8px", pt: "10px", borderTop: "2px dashed #c3cde0" } : undefined}
                   >
                     <Box
                       component="button"
@@ -106,16 +107,16 @@ export function BillExplainer({ copy, locale }) {
                         minHeight: 56,
                         p: "8px 10px",
                         border: "1px solid",
-                        borderColor: isSelected ? "#7100f1" : "transparent",
+                        borderColor: isSelected ? "#2c47b8" : "transparent",
                         borderRadius: "10px",
-                        bgcolor: isSelected ? "#ece3fb" : "transparent",
+                        bgcolor: isSelected ? "#eaf1ff" : "transparent",
                         color: ink,
                         font: "inherit",
                         textAlign: "left",
                         cursor: "pointer",
                         transition: "background-color 160ms ease, border-color 160ms ease",
-                        "&:hover": { bgcolor: isSelected ? "#ece3fb" : "#f0eafa" },
-                        "&:focus-visible": { outline: "2px solid #7100f1", outlineOffset: 2 },
+                        "&:hover": { bgcolor: isSelected ? "#eaf1ff" : "#eaf1ff" },
+                        "&:focus-visible": { outline: "2px solid #2c47b8", outlineOffset: 2 },
                       }}
                     >
                       <Box
@@ -128,8 +129,8 @@ export function BillExplainer({ copy, locale }) {
                           display: "grid",
                           placeItems: "center",
                           borderRadius: "50%",
-                          bgcolor: "#7100f1",
-                          color: "#fff",
+                          bgcolor: "#2c47b8",
+                          color: "#ffffff",
                           fontSize: 13,
                           fontWeight: 700,
                           // The ring that invites a tap; it stops once the line is selected.
@@ -140,7 +141,7 @@ export function BillExplainer({ copy, locale }) {
                                 position: "absolute",
                                 inset: -1,
                                 borderRadius: "50%",
-                                border: "1.5px solid #7100f1",
+                                border: "1.5px solid #2c47b8",
                                 opacity: 0,
                               },
                         }}
@@ -183,12 +184,12 @@ export function BillExplainer({ copy, locale }) {
           >
             <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <Box sx={{ minWidth: 0 }}>
-                <Typography sx={{ m: 0, color: "#bdf7ee", fontSize: 14, fontWeight: 500 }}>
+                <Typography sx={{ m: 0, color: tk.accentText, fontSize: 14, fontWeight: 500 }}>
                   {c.explainLabel} · {selectedIndex + 1}/{ids.length}
                 </Typography>
                 <Typography
                   component="h3"
-                  sx={{ m: 0, fontFamily: headingFont, fontWeight: 380, fontSize: "clamp(1.6rem, 1.3rem + 0.9vw, 2rem)", lineHeight: 1.1, letterSpacing: "-0.035em" }}
+                  sx={{ m: 0, fontFamily: headingFont, fontWeight: 400, fontSize: "clamp(1.6rem, 1.3rem + 0.9vw, 2rem)", lineHeight: 1.1, letterSpacing: "-0.035em" }}
                 >
                   {c.rows[selected].name}
                 </Typography>
@@ -197,11 +198,11 @@ export function BillExplainer({ copy, locale }) {
             <Typography
               key={selected}
               className="explain-text"
-              sx={{ m: 0, color: "#fff", fontSize: { xs: 17, md: 18 }, lineHeight: 1.5 }}
+              sx={{ m: 0, color: tk.text, fontSize: { xs: 17, md: 18 }, lineHeight: 1.5 }}
             >
               {c.explain[selected]}
             </Typography>
-            <Typography sx={{ m: 0, color: "#c4c3c8", fontSize: 14 }}>{c.hint}</Typography>
+            <Typography sx={{ m: 0, color: tk.textSubtle, fontSize: 14 }}>{c.hint}</Typography>
           </Box>
         </Reveal>
       </Box>

@@ -7,6 +7,8 @@ export const legal = {
     es: "Madrid, hoja M-894629",
     en: "Madrid, sheet M-894629",
   },
+  // PLACEHOLDER: registration number of the company as an energy retailer (comercializadora). Empty = "[POR CONFIRMAR]".
+  retailerRegisterNumber: "",
   soleDirector: "Alec Michael Bastian Jeronimo",
   privacyEmail: "",
   dpoName: "",

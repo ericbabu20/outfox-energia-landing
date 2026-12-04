@@ -13,6 +13,9 @@
 
 export type UsageLevelId = "bajo" | "medio" | "alto";
 
+/** Small labels on a card. The words are in src/lib/i18n/landing.js (tariffs.tags). */
+export type TariffTag = "fixed" | "reviewable" | "lowUse";
+
 export interface Tariff {
   /** Key into `tariffs` in src/lib/i18n/signup.js. */
   id: string;
@@ -26,6 +29,13 @@ export interface Tariff {
   fixedMonths: number | null;
   /** Always true today: no tariff has a lock-in period. */
   noLockIn: boolean;
+  /**
+   * Usage levels for which this card gets the "Recomendada para ti" badge. Each level must appear in exactly one tariff
+   * (src/lib/recommend.test.js checks it). It is a fit rule, not "the cheapest": with the illustrative prices below,
+   * one tariff is cheapest at every usage level, so a price rule would never change. COMMERCIAL TO CONFIRM.
+   */
+  recommendedFor: UsageLevelId[];
+  tags: TariffTag[];
 }
 
 /** How much electricity a household uses in a month. Drives the estimate. */
@@ -61,6 +71,8 @@ export const tariffs: Tariff[] = [
     powerP2PerKwDay: 0.0371,
     fixedMonths: 12,
     noLockIn: true,
+    recommendedFor: ["medio"],
+    tags: ["fixed"],
   },
   {
     id: "flexible",
@@ -69,6 +81,8 @@ export const tariffs: Tariff[] = [
     powerP2PerKwDay: 0.0371,
     fixedMonths: null,
     noLockIn: true,
+    recommendedFor: ["alto"],
+    tags: ["reviewable"],
   },
   {
     id: "compacta",
@@ -77,5 +91,7 @@ export const tariffs: Tariff[] = [
     powerP2PerKwDay: 0.0301,
     fixedMonths: 12,
     noLockIn: true,
+    recommendedFor: ["bajo"],
+    tags: ["fixed", "lowUse"],
   },
 ];

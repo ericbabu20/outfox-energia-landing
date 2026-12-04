@@ -1,90 +1,131 @@
+import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { CheckIcon, Reveal, Section, cardSx, headingFont } from "./ui";
+import { revealColours, space, tk } from "../../styles/tokens";
+import { RevealText } from "./RevealText";
+import { clamp01, onScrollFrame, prefersReducedMotion } from "./scrollModel";
+import { headingFont } from "./ui";
 
-const iconProps = { width: 26, height: 26, viewBox: "0 0 32 32", fill: "none", "aria-hidden": "true" };
-const stroke = { stroke: "#9ff0ec", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
+const easing = "cubic-bezier(0.22, 0.7, 0.2, 1)";
 
-const icons = [
-  // Menos factura: a receipt
-  <svg key="bill" {...iconProps}>
-    <path d="M8 4.5h16v23l-3-2-2.5 2-2.5-2-2.5 2-2.5-2-3 2v-23Z" {...stroke} />
-    <path d="M12 11h8M12 15.5h8M12 20h4" {...stroke} />
-  </svg>,
-  // Más control: sliders
-  <svg key="control" {...iconProps}>
-    <path d="M6 9h20M6 16h20M6 23h20" {...stroke} />
-    <circle cx="12" cy="9" r="2.6" fill="#15111e" {...stroke} />
-    <circle cx="21" cy="16" r="2.6" fill="#15111e" {...stroke} />
-    <circle cx="14" cy="23" r="2.6" fill="#15111e" {...stroke} />
-  </svg>,
-  // Cero líos: a calm check
-  <svg key="calm" {...iconProps}>
-    <circle cx="16" cy="16" r="11" {...stroke} />
-    <path d="m11 16.5 3.6 3.6L21.5 12" {...stroke} />
-  </svg>,
-];
-
-/** "Our promises": the three hero stats, each as a glass card with two proof points. */
+/**
+ * "Our promises" as a dark split panel. Left: guide lines, a headline that appears letter by letter as the panel scrolls
+ * in, and three ruled rows (title + proof points) that fade up. Right: a full-height photo that slowly zooms out as the
+ * panel arrives. Stacks into one column on phones. With "reduce motion" everything is simply shown.
+ */
 export function Promises({ copy }) {
   const c = copy.promises;
+  const sectionRef = useRef(null);
+  const imageRef = useRef(null);
+  const headlineRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const image = imageRef.current;
+    const headline = headlineRef.current;
+    if (!section || !headline) return undefined;
+    if (prefersReducedMotion()) {
+      headline.paint(1);
+      section.dataset.shown = "true";
+      return undefined;
+    }
+    return onScrollFrame(() => {
+      const top = section.getBoundingClientRect().top / window.innerHeight;
+      const progress = clamp01((0.8 - top) / 0.65);
+      headline.paint(progress);
+      section.dataset.shown = progress > 0.92 ? "true" : "false";
+      if (image) image.style.transform = `scale(${1.08 - 0.08 * clamp01(1 - top)})`;
+    });
+  }, []);
+
   return (
-    <Section id="promesas" title={c.title} lead={c.lead}>
-      <Box
-        component="ul"
-        sx={{
-          listStyle: "none",
-          m: 0,
-          p: 0,
-          display: "grid",
-          gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" },
-          gap: { xs: "16px", md: "22px" },
-        }}
-      >
-        {c.items.map((item, index) => (
-          <Reveal key={item.title} component="li" delay={index * 110} sx={{ display: "flex" }}>
-            <Box sx={{ ...cardSx, width: "100%", display: "flex", flexDirection: "column", gap: "18px" }}>
-              <Box
-                aria-hidden="true"
-                sx={{
-                  width: 48,
-                  height: 48,
-                  display: "grid",
-                  placeItems: "center",
-                  borderRadius: "14px",
-                  bgcolor: "rgba(159, 240, 236, 0.06)",
-                  border: "1px solid rgba(189, 247, 238, 0.28)",
-                }}
-              >
-                {icons[index]}
-              </Box>
-              <Typography
-                component="h3"
-                sx={{
-                  m: 0,
-                  fontFamily: headingFont,
-                  fontWeight: 380,
-                  fontSize: "clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.04em",
-                }}
-              >
+    <Box
+      component="section"
+      id="promesas"
+      aria-labelledby="promesas-title"
+      ref={sectionRef}
+      data-shown="false"
+      sx={{
+        position: "relative",
+        zIndex: 2,
+        scrollMarginTop: "0px",
+        bgcolor: tk.panelBg,
+        color: tk.panelText,
+        display: "grid",
+        gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "58.3% 41.7%" },
+        gridTemplateRows: { xs: "auto 56vh", md: "auto" },
+        minHeight: { md: "100vh" },
+        overflow: "clip",
+        "& .ox-split-row": {
+          opacity: 0,
+          transform: "translateY(14px)",
+          transition: `opacity 900ms ${easing}, transform 900ms ${easing}`,
+        },
+        '&[data-shown="true"] .ox-split-row': { opacity: 1, transform: "none" },
+        "@media (prefers-reduced-motion: reduce)": { "& .ox-split-row": { transition: "none" } },
+      }}
+    >
+      <Box sx={{ position: "relative", pl: space.gutter, pb: { xs: "48px", md: "72px" }, minWidth: 0 }}>
+        <Box aria-hidden="true" sx={{ position: "absolute", top: 0, bottom: 0, left: space.gutter, width: "1px", bgcolor: tk.panelLine }} />
+        <RevealText
+          ref={headlineRef}
+          as="h2"
+          id="promesas-title"
+          text={c.title}
+          palette={revealColours.panel}
+          spread={0.35}
+          sx={{
+            margin: 0,
+            fontFamily: headingFont,
+            fontWeight: 400,
+            fontSize: "clamp(32px, 3.15vw, 48px)",
+            lineHeight: 1.08,
+            letterSpacing: "-0.035em",
+            color: tk.panelText,
+          }}
+          className="ox-split-title"
+        />
+        <Box component="ul" sx={{ listStyle: "none", m: { xs: "36px 0 0", md: "6.4vh 0 0" }, p: 0 }}>
+          {c.items.map((item, index) => (
+            <Box
+              component="li"
+              key={item.title}
+              className="ox-split-row"
+              style={{ transitionDelay: `${index * 120}ms` }}
+              sx={{
+                borderTop: `1px solid ${tk.panelLine}`,
+                display: "grid",
+                gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "minmax(0, 1fr) minmax(0, 1.05fr)" },
+                gap: { xs: "10px", sm: "24px" },
+                p: { xs: "22px 20px 22px 6vw", md: "3vh 6vw 3vh 6.2vw" },
+              }}
+            >
+              <Typography component="h3" sx={{ m: 0, fontFamily: headingFont, fontWeight: 500, fontSize: "clamp(18px, 1.5vw, 22px)", lineHeight: 1.25, color: tk.panelText }}>
                 {item.title}
               </Typography>
-              <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
+              <Box sx={{ display: "grid", gap: "8px", alignContent: "start" }}>
                 {item.points.map((point) => (
-                  <Box component="li" key={point} sx={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                    <Box sx={{ mt: "2px" }}>
-                      <CheckIcon />
-                    </Box>
-                    <Typography sx={{ m: 0, color: "#e6e5e8", fontSize: 16, lineHeight: 1.45 }}>{point}</Typography>
-                  </Box>
+                  <Typography key={point} sx={{ m: 0, color: tk.panelMuted, fontSize: "clamp(14px, 1.1vw, 16px)", lineHeight: 1.4 }}>
+                    {point}
+                  </Typography>
                 ))}
               </Box>
             </Box>
-          </Reveal>
-        ))}
+          ))}
+        </Box>
       </Box>
-    </Section>
+
+      <Box sx={{ position: "relative", overflow: "hidden", minHeight: { xs: 0, md: "100%" } }}>
+        <Box
+          component="img"
+          ref={imageRef}
+          src="/media/family-living-room.jpg"
+          alt={c.imageAlt}
+          loading="lazy"
+          decoding="async"
+          sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "52% 50%", transformOrigin: "50% 60%" }}
+        />
+      </Box>
+    </Box>
   );
 }

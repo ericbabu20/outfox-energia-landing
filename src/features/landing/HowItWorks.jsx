@@ -1,8 +1,9 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import { ph } from "../../lib/dev";
 import { fmt } from "../../lib/format";
-import { purpleEdge, purpleFill } from "../../theme";
-import { CheckIcon, Reveal, Section, cardSx, headingFont } from "./ui";
+import { CheckIcon, Reveal, Section, headingFont, visuallyHidden } from "./ui";
+import { tk } from "../../styles/tokens";
 
 /** "How it works": three steps, then the two things people worry about. */
 export function HowItWorks({ copy }) {
@@ -17,44 +18,35 @@ export function HowItWorks({ copy }) {
           p: 0,
           display: "grid",
           gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" },
-          gap: { xs: "16px", md: "22px" },
+          borderTop: `1px solid ${tk.divider}`,
+          borderBottom: `1px solid ${tk.divider}`,
         }}
       >
         {c.steps.map((step, index) => (
-          <Reveal key={step.title} component="li" delay={index * 110} sx={{ display: "flex" }}>
-            <Box sx={{ ...cardSx, width: "100%", display: "flex", flexDirection: "column", gap: "14px" }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                <Box
-                  aria-hidden="true"
-                  sx={{
-                    width: 44,
-                    height: 44,
-                    flex: "none",
-                    display: "grid",
-                    placeItems: "center",
-                    borderRadius: "50%",
-                    background: purpleFill,
-                    border: `1px solid ${purpleEdge}`,
-                    boxShadow: "0 6px 16px -6px rgba(132, 69, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.28)",
-                    fontFamily: headingFont,
-                    fontWeight: 500,
-                    fontSize: 20,
-                  }}
-                >
-                  {index + 1}
-                </Box>
-                <Typography sx={{ m: 0, color: "#bdf7ee", fontSize: 14, fontWeight: 500 }}>
-                  {fmt(c.stepLabel, { n: index + 1 })}
-                </Typography>
-              </Box>
-              <Typography
-                component="h3"
-                sx={{ m: 0, fontFamily: headingFont, fontWeight: 380, fontSize: "clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem)", lineHeight: 1.12, letterSpacing: "-0.035em" }}
-              >
-                {step.title}
-              </Typography>
-              <Typography sx={{ m: 0, color: "#e6e5e8", fontSize: 16, lineHeight: 1.5 }}>{step.text}</Typography>
-            </Box>
+          <Reveal
+            key={step.title}
+            component="li"
+            delay={index * 110}
+            sx={{
+              p: { xs: "26px 0", md: "36px 32px 40px" },
+              pl: { md: index === 0 ? 0 : "32px" },
+              borderTop: { xs: index === 0 ? "none" : `1px solid ${tk.divider}`, md: "none" },
+              borderLeft: { md: index === 0 ? "none" : `1px solid ${tk.divider}` },
+              display: "flex",
+              flexDirection: "column",
+              gap: "14px",
+            }}
+          >
+            <Typography component="span" aria-hidden="true" sx={{ fontFamily: headingFont, fontWeight: 400, fontSize: "clamp(2.5rem, 2rem + 2vw, 3.5rem)", lineHeight: 1, letterSpacing: "-0.035em", color: tk.accentHeading }}>
+              {String(index + 1).padStart(2, "0")}
+            </Typography>
+            <Typography component="span" sx={visuallyHidden}>
+              {fmt(c.stepLabel, { n: index + 1 })}
+            </Typography>
+            <Typography component="h3" sx={{ m: 0, fontFamily: headingFont, fontWeight: 400, fontSize: "clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem)", lineHeight: 1.12, letterSpacing: "-0.035em", color: tk.textHeading }}>
+              {step.title}
+            </Typography>
+            <Typography sx={{ m: 0, color: tk.textMuted, fontSize: 16, lineHeight: 1.5 }}>{step.text}</Typography>
           </Reveal>
         ))}
       </Box>
@@ -76,14 +68,22 @@ export function HowItWorks({ copy }) {
                 minHeight: 48,
                 px: "20px",
                 borderRadius: 999,
-                bgcolor: "rgba(159, 240, 236, 0.08)",
-                border: "1px solid rgba(189, 247, 238, 0.36)",
+                bgcolor: tk.accentFill,
+                border: `1px solid ${tk.accentBorder}`,
               }}
             >
               <CheckIcon />
               <Typography sx={{ m: 0, fontSize: 16, fontWeight: 500 }}>{text}</Typography>
             </Box>
           ))}
+        </Box>
+        <Box sx={{ mt: "16px", display: "flex", alignItems: "flex-start", gap: "10px", maxWidth: "46em" }}>
+          <Box sx={{ mt: "2px" }}>
+            <CheckIcon />
+          </Box>
+          <Typography {...ph("sign-up confirmation promise: Legal / Operations to confirm")} sx={{ m: 0, color: tk.textSoft, fontSize: 16, lineHeight: 1.5 }}>
+            {c.confirmation}
+          </Typography>
         </Box>
       </Reveal>
     </Section>

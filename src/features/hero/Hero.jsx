@@ -1,14 +1,18 @@
 import { useRef } from "react";
+import { ph } from "../../lib/dev";
+import { QuickQuote } from "../landing/QuickQuote";
+import { TrustBadges } from "../landing/TrustBadges";
 import "./hero.css";
 import { useHeroScene } from "./useHeroScene";
 
 const scene = (name) => `/media/scene/${name}.webp`;
 
 /**
- * The home page hero: a house in a blurred sky that sinks into fog, swaps between morning and night,
- * and floats back up. `scopeRef` is the element that holds the CSS variables (see hero.css).
+ * The home page hero: a house in a blurred sky that sinks into fog, swaps between morning and night, and floats back up.
+ * `scopeRef` is the element that holds the CSS variables (see hero.css). Under the switch: one line of copy and the
+ * postcode quick quote (`onCalculate` gets the checked postcode). `copy` is the headline (messages.js), `landing` the rest.
  */
-export function Hero({ scopeRef, copy, landing, signupHref }) {
+export function Hero({ scopeRef, copy, landing, signupHref, onCalculate }) {
   const heroRef = useRef(null);
   const canvasRef = useRef(null);
   const morningRef = useRef(null);
@@ -62,15 +66,12 @@ export function Hero({ scopeRef, copy, landing, signupHref }) {
               <small>{hero.night.sub}</small>
             </button>
           </div>
-          <p className="ox-cap">
-            {copy.lead}
-            <br />
-            <b>{copy.cardBottomKicker}</b> · {copy.cardBottom}
+          <p className="ox-cap" {...ph("hero sub-headline: Marketing to confirm")}>
+            {hero.subhead}
           </p>
-          <a className="ox-cta-dock ox-cta-signup" href={signupHref}>
-            {landing.heroSignupCta}
-          </a>
+          <QuickQuote landing={landing} signupHref={signupHref} onCalculate={onCalculate} />
         </div>
+        <TrustBadges copy={landing} />
       </div>
     </section>
   );
