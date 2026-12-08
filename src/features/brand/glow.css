@@ -146,33 +146,49 @@
   position: fixed;
   z-index: 50;
   top: 20px;
-  left: var(--gx-gut);
-  right: var(--gx-gut);
+  left: 50%;
+  width: calc(100% - 2 * var(--gx-gut));
   height: 60px;
   border-radius: 999px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   display: flex;
   align-items: center;
   padding: 0 10px 0 22px;
-  box-shadow: 0 1px 0 rgba(18, 12, 28, 0.04), 0 10px 30px -18px rgba(18, 12, 28, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 32px -16px rgba(18, 12, 28, 0.28);
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translate(-50%, -8px);
   animation: gx-navin 0.9s var(--gx-ease) 0.15s forwards;
+  transition: width 0.55s var(--gx-ease), height 0.45s var(--gx-ease), padding 0.45s var(--gx-ease), background 0.35s ease;
 }
 @keyframes gx-navin {
   to {
     opacity: 1;
-    transform: none;
+    transform: translate(-50%, 0);
   }
+}
+.gx-nav.compact {
+  width: 176px;
+  height: 48px;
+  padding: 0 22px;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.82);
 }
 .gx-brand {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 .gx-brand img {
   height: 22px;
   width: auto;
   max-width: none;
+  transition: height 0.4s var(--gx-ease);
+}
+.gx-nav.compact .gx-brand img {
+  height: 19px;
 }
 .gx-links {
   position: absolute;
@@ -182,6 +198,15 @@
   gap: 31px;
   font: 500 14px/1 var(--f-body);
   letter-spacing: -0.005em;
+  transition: opacity 0.25s ease;
+}
+.gx-nav.compact .gx-links,
+.gx-nav.compact .gx-right {
+  opacity: 0;
+  pointer-events: none;
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
 }
 .gx-links a {
   opacity: 0.92;
@@ -278,70 +303,110 @@
 /* ---------- hero ---------- */
 .gx-hero {
   position: relative;
-  height: 100vh;
-  min-height: 640px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
-.gx-head {
-  position: absolute;
-  left: var(--gx-gut);
-  top: 21.5vh;
+.gx-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
 }
-.gx-h1 {
-  font: 400 clamp(34px, 4.65vw, 70px) / 1.03 var(--f-display);
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-  color: var(--gx-ink);
-  text-wrap: nowrap;
-}
-.gx-lede {
-  margin-top: 22px;
-  max-width: 34em;
-  font: 400 clamp(14px, 1.15vw, 17px) / 1.5 var(--f-body);
-  letter-spacing: -0.01em;
-  color: var(--gx-ink-2);
-}
-.gx-trust {
-  position: absolute;
-  left: var(--gx-gut);
-  top: 58vh;
+.gx-stage-video {
+  position: relative;
+  flex: 1;
+  min-height: 500px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font: 500 clamp(15px, 1.28vw, 19px) / 1.2 var(--f-body);
-  letter-spacing: -0.015em;
-  color: var(--gx-ink-2);
-}
-.gx-trust i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--gx-dot);
-  box-shadow: 0 0 0 4px rgba(125, 227, 195, 0.28);
-}
-.gx-herocta {
-  position: absolute;
-  left: var(--gx-gut);
-  bottom: 7.5vh;
-}
-.gx-hero-photo {
-  position: absolute;
-  right: var(--gx-gut);
-  top: 15vh;
-  width: clamp(280px, 34vw, 480px);
-  height: clamp(320px, 68vh, 600px);
-  margin: 0;
-  border-radius: 32px;
+  padding: 112px var(--gx-gut) 48px;
+  background: #120c1c;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: #f4f1f8;
-  box-shadow: 0 28px 70px -24px rgba(18, 12, 28, 0.32), 0 4px 16px -6px rgba(18, 12, 28, 0.12);
 }
-.gx-hero-photo img {
+.gx-stage-vid {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 34%;
   display: block;
+}
+.gx-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 12, 28, 0.62) 0%, rgba(18, 12, 28, 0.24) 55%, rgba(18, 12, 28, 0.08) 100%);
+  pointer-events: none;
+}
+.gx-head {
+  position: relative;
+  z-index: 2;
+}
+.gx-h1 {
+  font: 500 clamp(38px, 4.9vw, 74px) / 1.02 var(--f-display);
+  letter-spacing: -0.035em;
+  color: #fff;
+  white-space: nowrap;
+}
+.gx-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.gx-root a.gx-btn-outline {
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.gx-root a.gx-btn-outline:hover,
+.gx-root a.gx-btn-outline:focus-visible {
+  background: #fff;
+  color: var(--gx-ink);
+  border-color: #fff;
+}
+.gx-stage-pitch {
+  background: #ffffff;
+  border-top: 0;
+  padding: 40px var(--gx-gut) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  color: #1d1d1f;
+}
+.gx-lede {
+  max-width: 44em;
+  font: 400 clamp(16px, 1.25vw, 19px) / 1.5 var(--f-body);
+  letter-spacing: -0.012em;
+  color: #1d1d1f;
+}
+.gx-pitch-ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  font: 500 14px/1.3 var(--f-body);
+  letter-spacing: -0.005em;
+  color: #515154;
+}
+.gx-pitch-ticks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.gx-pitch-ticks li::before {
+  content: "✓";
+  color: var(--gx-accent);
+  font-weight: 700;
 }
 
 /* ---------- statement ---------- */
@@ -562,28 +627,23 @@
   .gx-nav.on .gx-lang {
     display: none;
   }
-  .gx-head {
-    top: 17vh;
-    right: var(--gx-gut);
+  .gx-stage-video {
+    min-height: 420px;
+    padding: 96px var(--gx-gut) 36px;
   }
   .gx-h1 {
-    font-size: 7.4vw;
+    font-size: 9.2vw;
     white-space: normal;
-    text-wrap: balance;
+  }
+  .gx-hero-actions {
+    margin-top: 22px;
+    gap: 10px;
+  }
+  .gx-stage-pitch {
+    padding: 22px var(--gx-gut);
   }
   .gx-lede {
-    margin-top: 14px;
     font-size: 13.5px;
-  }
-  .gx-trust {
-    top: 45vh;
-    font-size: 14px;
-  }
-  .gx-herocta {
-    bottom: 6vh;
-  }
-  .gx-hero-photo {
-    display: none;
   }
   .gx-stmt {
     white-space: normal;

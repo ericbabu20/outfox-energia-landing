@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { A, contact, LowerSections, SiteFooter } from "./BrandHome";
 import { BrandChat } from "./BrandChat";
@@ -33,9 +33,19 @@ const statementLines = {
   ],
 };
 
-const heroPhotoAlt = {
-  es: "Familia sonriendo junta en casa",
-  en: "Family smiling together at home",
+const HERO_VIDEO = {
+  desktop: { src: "/media/hero-bg-desktop.mp4", poster: "/media/hero-bg-desktop-poster.jpg" },
+  mobile: { src: "/media/hero-bg-mobile.mp4", poster: "/media/hero-bg-mobile-poster.jpg" },
+};
+
+const heroLines = {
+  es: ["Energía a", "precio justo.", "Sin líos."],
+  en: ["Fairly priced", "energy.", "No hassle."],
+};
+
+const heroButtons = {
+  es: { quote: "Calcula tu precio", call: "Llámanos" },
+  en: { quote: "Get a Quote", call: "Call us" },
 };
 
 const altText = {
@@ -304,13 +314,14 @@ export function GlowHome({ locale }) {
     const image = context.createImageData(CANVAS_W, CANVAS_H);
 
     // 1. Cut the three texts into letters, all hidden for now.
+    const [h1a, h1b, h1c] = heroLines[locale];
     const heroLetters = splitLetters(h1Ref.current, [
-      { text: `${hero.h1}\n` },
-      { text: hero.h1Accent, highlight: true },
+      { text: `${h1a}\n${h1b}\n` },
+      { text: h1c, highlight: true },
     ]);
     const stmtLetters = splitLetters(stmtBox, [{ text: lines.join("\n") }]);
     const h2Letters = splitLetters(h2Ref.current, [{ text: panelTitle }]);
-    const paintHero = (p) => paintLetters(heroLetters, p, 0.35, INK, REVEAL_BLUE, WHITE, ACCENT);
+    const paintHero = (p) => paintLetters(heroLetters, p, 0.35, WHITE, DARK_ACCENT, DARK_GHOST, DARK_ACCENT);
     const paintStatement = (p) => paintLetters(stmtLetters, p, 0.16, INK, REVEAL_BLUE, WHITE);
     const paintPanel = (p) => paintLetters(h2Letters, p, 0.35, WHITE, DARK_ACCENT, DARK_GHOST);
     paintHero(calm ? 1 : 0);
@@ -324,6 +335,7 @@ export function GlowHome({ locale }) {
     let aspect = window.innerWidth / window.innerHeight;
     let ctaOn = false;
     let rowOn = false;
+    let navCompact = false;
 
     const setCta = (on) => {
       if (on === ctaOn) return;
@@ -343,6 +355,12 @@ export function GlowHome({ locale }) {
       const q = window.scrollY / vh;
       aspect = window.innerWidth / vh;
       tgt = bowlTargets(q);
+
+      const compact = window.scrollY > 80;
+      if (compact !== navCompact) {
+        navCompact = compact;
+        navEl.classList.toggle("compact", compact);
+      }
 
       // the statement rises into place, then its letters appear one by one
       const rise = clamp((q - 0.69) / 0.74);
@@ -419,6 +437,18 @@ export function GlowHome({ locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 820px)").matches : false,
+  );
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia("(max-width: 820px)");
+    const onChange = (event) => setIsMobile(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const heroVideo = isMobile ? HERO_VIDEO.mobile : HERO_VIDEO.desktop;
+
   const base = en ? "/en/glow" : "/glow";
 
   return (
@@ -464,23 +494,42 @@ export function GlowHome({ locale }) {
 
       <main id="main">
         <section className="gx-hero" id="hero" aria-label={heroTitle}>
-          <div className="gx-head">
-            <LetterBlock as="h1" className="gx-h1" id="hero-title" text={heroTitle} innerRef={h1Ref} />
-            <p className="gx-lede gx-fade" style={{ "--d": "1.05s" }}>
-              {hero.lede}
-            </p>
-          </div>
-          <p className="gx-trust gx-fade" style={{ "--d": "1.15s" }}>
-            <i aria-hidden="true" />
-            {hero.pill}
-          </p>
-          <figure className="gx-hero-photo gx-fade" style={{ "--d": "0.95s" }}>
-            <img src="/media/hero-family.jpg" alt={heroPhotoAlt[locale]} width="900" height="1349" />
-          </figure>
-          <div className="gx-herocta gx-fade" style={{ "--d": "1.3s" }}>
-            <GlowButton to="signup" locale={locale} large>
-              {nav.cta}
-            </GlowButton>
+          <div className="gx-stage">
+            <div className="gx-stage-video">
+              <video
+                key={heroVideo.src}
+                className="gx-stage-vid"
+                src={heroVideo.src}
+                poster={heroVideo.poster}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                tabIndex={-1}
+              />
+              <div className="gx-stage-scrim" aria-hidden="true" />
+              <div className="gx-head">
+                <LetterBlock as="h1" className="gx-h1" id="hero-title" text={heroTitle} innerRef={h1Ref} />
+                <div className="gx-hero-actions gx-fade" style={{ "--d": "0.85s" }}>
+                  <GlowButton to="signup" locale={locale} large light>
+                    {heroButtons[locale].quote}
+                  </GlowButton>
+                  <A className="gx-btn lg gx-btn-outline" to="contact" locale={locale}>
+                    <span className="lbl">{heroButtons[locale].call}</span>
+                  </A>
+                </div>
+              </div>
+            </div>
+            <div className="gx-stage-pitch">
+              <p className="gx-lede">{hero.lede}</p>
+              <ul className="gx-pitch-ticks">
+                {hero.trust.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

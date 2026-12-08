@@ -181,6 +181,7 @@ a {
 .vx-root .vx-btn.white:hover {
   background: #000000;
   color: #ffffff;
+  box-shadow: none;
 }
 .vx-root .btn.purple,
 .vx-root .ed-btn.purple,
@@ -215,9 +216,13 @@ a {
 .vx-root .ctaband p {
   color: #3a3a42;
 }
-.vx-root .tcard.feat {
+.tcard.feat,
+.tcard.feat:hover,
+.vx-root .tcard.feat,
+.vx-root .tcard.feat:hover {
   border-color: #000000;
   background: #f4f4f6;
+  box-shadow: none;
 }
 .vx-root .tcard .tag {
   background: #000000;
