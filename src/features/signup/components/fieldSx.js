@@ -62,14 +62,18 @@ export const inputSx = {
   "& .MuiOutlinedInput-root": {
     color: colors.text,
     bgcolor: "rgba(255, 255, 255, 0.05)",
-    borderRadius: "12px",
+    borderRadius: 999,
     minHeight: 52,
+    // Fully rounded ends: a little more room inside so the text and the floating label clear the curve.
+    "& .MuiOutlinedInput-input": { px: "22px" },
+    "& .MuiOutlinedInput-notchedOutline": { px: "16px" },
     "& fieldset": { borderColor: colors.border },
     "&:hover fieldset": { borderColor: "#fff" },
     "&.Mui-focused fieldset": { borderColor: colors.lilac, borderWidth: 2 },
     "&.Mui-error fieldset": { borderColor: colors.error },
   },
   "& .MuiInputLabel-root": {
+    left: 8,
     color: colors.muted,
     "&.Mui-focused": { color: "#e6d2ff" },
     "&.Mui-error": { color: colors.error },

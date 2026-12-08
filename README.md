@@ -172,7 +172,57 @@ Everything lives in `src/mocks/` and makes no network calls:
 
 ---
 
-## Hero (morning / night scene)
+## Home page (brand spec, the current one)
+
+`/` is the Spanish home page and `/en` the English one. It follows the brand spec: dark "aubergine night" look, Outfox purple buttons, lilac and mint highlights, DM Sans headings, Inter text.
+
+- Code: `src/features/brand/`. `BrandHome.jsx` is the page (header, hero, tariffs, chart, steps, "why Outfox", FAQ, call to action, footer), `BrandChat.jsx` the round fox button and its contact panel, `hooks.js` the small behaviours (loading the stylesheet and page title, the fox's speech bubble, fade-up on scroll).
+- Look: `src/features/brand/site.css` is the brand's own stylesheet, **unchanged**. Change colours and sizes there (they are the `--purple`, `--lilac`, ... variables at the top). It is only loaded while this page is open, so it cannot change the sign-up or legal pages.
+- Words: all in `src/features/brand/copy.js` (Spanish and English side by side).
+- Images and fonts: `public/assets/` (wordmark, fox, fox head, favicon, DM Sans / Inter / JetBrains Mono).
+- Links that point to pages that do not exist yet (customer area, complaints, cookies, terms, ...) are shown but do nothing; they are marked with the dashed outline while developing. Fill them in `linkFor` in `BrandHome.jsx`.
+- The quote form and the tariff buttons open the sign-up prototype (`/contratar?preview=1`), as before.
+- The earlier home page (fog hero and the glow hero prototype) is kept at `/classic`.
+
+## Home page, editorial layout (a style to compare)
+
+`/editorial` (Spanish) and `/en/editorial` (English) show the same page in a different style, taken from the "Orvante" editorial brief: a light hero with a huge wide title and the fox as the figure, a black bar, a statement whose words fill from grey to white as you scroll, and a bordered panel of stat cards. The Outfox colours (night, purple, lilac, mint, a lilac-grey paper), words, quote form, tariffs, FAQ and chat are the same as on `/`.
+
+- Code: `src/features/brand/EditorialHome.jsx` (the page), `editorial.u.css` (the look), `editorialCopy.js` (the few extra words), `editorialHooks.js` (scroll fill, counters, fox drift). The sections below the panel are shared with `/` (`LowerSections` in `BrandHome.jsx`).
+- Sizes in `editorial.u.css` are written in `u`: 1u is 1/1440 of the window width on desktop (at most 1.333px) and 1/390 on a phone. `vite.config.js` turns `57u` into `calc(57 * var(--u))`, so only files named `*.u.css` can use it.
+- Fonts: Archivo (wide) for the title and labels (`@fontsource-variable/archivo`), Inter Tight for everything else.
+- Numbers in the panel (6 reasons, 13:00) come from the existing copy; no invented statistics. The example price chart is the same example data as on `/`.
+- To make it the main page, point the `/` route in `src/App.jsx` at `EditorialHome`.
+
+## Home page, video layout (a style to compare)
+
+`/video` (Spanish) and `/en/video` (English) show the same page with a full-screen video hero: a glass bar, a heading that types in letter by letter, the text and buttons fading in at the bottom, and the quote form in a glass card on the right. Black, white and grey only (no purple). The words, links and quote form are the same as on `/`.
+
+- Code: `src/features/brand/VideoHome.jsx` (the page, `FadeIn` and `AnimatedHeading` are in the same file) and `video.css` (the look, including the `.liquid-glass` class).
+- The video plays from the address at the top of `VideoHome.jsx` (`VIDEO_URL`), with nothing on top of it. Visitors who asked their system for less motion get a still picture.
+- Inter is the self-hosted font that the brand pages already load (no Google Fonts request, so no visitor data goes to Google).
+- The sections under the hero are shared with `/` and only recoloured in `video.css`. The footer logo image still has its purple "fox".
+- To make it the main page, point the `/` route in `src/App.jsx` at `VideoHome`.
+
+## Home page, glow layout (a style to compare)
+
+`/glow` (Spanish) and `/en/glow` (English) show the same page in a scroll-driven layout, in the Outfox brand (logo, wording, fonts, purple and mint):
+
+1. A white hero with a soft lilac bowl of light hanging from the top edge, a floating white pill bar, the headline, the intro text, the "Calcula tu precio" button and a 4 x 2 grid of facts (the four figures and the four "trust" lines already in `copy.js`).
+2. Scroll down: the bowl widens until the whole screen is lilac, and the statement ("Creemos que la mejor energía es la que se entiende...") appears letter by letter. When it is 40% shown, the price button pops into the bar.
+3. A dark panel slides up with the headline "Hecho para que entiendas lo que pagas", the first reason to choose Outfox, the postcode form (same fields and same address as before) and a photo.
+4. Under that: the usual tariffs, chart, steps, reasons, FAQ, call to action and footer, on white.
+
+- Code: `src/features/brand/GlowHome.jsx` (the page and the scroll effect: the glow is drawn in a tiny 96 x 60 canvas that the browser stretches) and `glow.css` (the look; every class starts with `gx`).
+- The bowl colours (`BOWL_CORE`, `BOWL_RIM`) and the letter colours are at the top of `GlowHome.jsx`.
+- Photo: `public/media/home-aerial.jpg` is an example picture (generated), not a photo of a real place or customer. Replace the file to change it (portrait, about 2:3).
+- The dark logo `public/assets/logo-wordmark-dark.png` is the normal wordmark with the white parts made aubergine, so the purple "o" is kept on white.
+- No external files are loaded (the fonts are the self-hosted ones). With "reduce motion" on, the glow does not move and the letters are not animated on load.
+- To make it the main page, point the `/` and `/en` routes in `src/App.jsx` at `GlowHome`.
+
+## Earlier home page, at /classic
+
+### Hero (morning / night scene)
 
 - Code: `src/features/hero/` (`Hero.jsx` markup, `hero.css` styling, `useHeroScene.js` the switch animation, `fogShader.js` the WebGL fog).
 - Images: `public/media/scene/*.webp` (a sky, a ground and a house cut-out for each of morning and night). Replace a file with the same name to change the picture.

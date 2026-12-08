@@ -202,7 +202,7 @@ export function ChatLauncher({ copy, locale }) {
                     component="select"
                     value={dayIndex}
                     onChange={(event) => setDayIndex(Number(event.target.value))}
-                    sx={{ height: 48, px: "14px", borderRadius: radius.control, border: `1.5px solid ${tk.inputBorder}`, bgcolor: tk.inputBg, color: tk.text, font: "inherit", fontSize: 16, textTransform: "capitalize", "&:focus-visible": focusRing }}
+                    sx={{ height: 48, px: "20px", borderRadius: radius.pill, border: `1.5px solid ${tk.inputBorder}`, bgcolor: tk.inputBg, color: tk.text, font: "inherit", fontSize: 16, textTransform: "capitalize", "&:focus-visible": focusRing }}
                   >
                     {days.map((day, index) => (
                       <option key={day.iso} value={index}>
@@ -219,7 +219,7 @@ export function ChatLauncher({ copy, locale }) {
                     <Box
                       key={id}
                       component="label"
-                      sx={{ display: "flex", alignItems: "center", gap: "10px", minHeight: 48, px: "14px", borderRadius: radius.control, border: `1.5px solid ${slot === id ? tk.outlineBorder : tk.inputBorder}`, bgcolor: slot === id ? tk.accentFill : tk.inputBg, fontSize: 15, cursor: "pointer", "&:has(input:focus-visible)": focusRing }}
+                      sx={{ display: "flex", alignItems: "center", gap: "10px", minHeight: 48, px: "20px", borderRadius: radius.pill, border: `1.5px solid ${slot === id ? tk.outlineBorder : tk.inputBorder}`, bgcolor: slot === id ? tk.accentFill : tk.inputBg, fontSize: 15, cursor: "pointer", "&:has(input:focus-visible)": focusRing }}
                     >
                       <Box component="input" type="radio" name="ox-call-slot" value={id} checked={slot === id} onChange={() => setSlot(id)} sx={{ width: 20, height: 20, accentColor: "#7100f1", m: 0 }} />
                       {c.slots[id]}

@@ -1,0 +1,271 @@
+/*
+ * The white theme for the brand home pages (/, /en, /video, /en/video, /editorial, /en/editorial):
+ * white background, black text. It is added LAST (after site.css and the page's own CSS), so it wins over them,
+ * and it is removed when you leave those pages, so the sign-up and legal pages keep their own look.
+ * Buttons that were white become black with white text; purple buttons keep white text.
+ */
+
+:root {
+  color-scheme: light;
+  --night: #ffffff;
+  --night-2: #f4f4f6;
+  --night-3: #ececf0;
+  --glass: rgba(0, 0, 0, 0.03);
+  --glass-2: rgba(0, 0, 0, 0.06);
+  --line: rgba(0, 0, 0, 0.16);
+  --line-soft: rgba(0, 0, 0, 0.08);
+  --ink: #000000;
+  --soft: #111111;
+  --muted: #4a4a52;
+  --purple: #7100f1;
+  --purple-hi: #5a00c4;
+  --lilac: #7100f1;
+  /* the mint accent (ticks, small notes) is a deep teal here, so it can be read on white */
+  --mint: #0a7a66;
+  --warn: #8a5a00;
+  --err: #b00020;
+  --ed-paper: #f2f2f4;
+  --ed-paper-2: #e6e6ea;
+  --ed-ink: #000000;
+  --ed-night: #ffffff;
+  --ed-night-3: #f1f1f4;
+  --ed-card: #f7f7f9;
+  --ed-grey: #6b6b74;
+  --ed-white: #000000;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: #000000;
+}
+body::before {
+  display: none;
+}
+em {
+  color: #7100f1;
+}
+.lede,
+.phead .lede,
+.vx-root .lede {
+  color: #3a3a42;
+}
+/* the small labels above the headings were mint on the dark page; mint is unreadable on white */
+.eyebrow,
+.ed-root .eyebrow,
+.ed-root .ed-label,
+.ed-label {
+  color: #5a00c4;
+}
+.ed-root .eyebrow {
+  color: #5a00c4;
+}
+a {
+  color: #5a00c4;
+}
+:focus-visible {
+  outline-color: #7100f1;
+}
+
+/* ---------- the video page (its own dark colours) ---------- */
+.vx-root {
+  --purple: #7100f1;
+  --purple-hi: #5a00c4;
+  --lilac: #7100f1;
+  --night: #ffffff;
+  --night-2: #f4f4f6;
+  --night-3: #ececf0;
+}
+.vx-hero,
+.vx-root {
+  background: #ffffff;
+  color: #000000;
+}
+.vx-video {
+  display: none;
+}
+.vx-hero {
+  min-height: auto;
+}
+.vx-root .vx-bar,
+.vx-root .liquid-glass {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+}
+.vx-root .liquid-glass::before {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.06) 40%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.06));
+}
+.vx-root .vx-logo img,
+.vx-root .foot img {
+  filter: brightness(0);
+}
+.vx-root .vx-links a,
+.vx-root .vx-account,
+.vx-root .vx-menubtn,
+.vx-root .vx-mnav a {
+  color: #000000;
+}
+.vx-root .vx-menubtn {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+.vx-root .vx-links a:hover,
+.vx-root .vx-account:hover,
+.vx-root .vx-mnav a:hover {
+  color: #5a00c4;
+}
+.vx-root .vx-lang {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+.vx-root .vx-lang a {
+  color: #000000;
+}
+.vx-root .vx-lang a[aria-current="true"] {
+  background: #000000;
+  color: #ffffff;
+}
+.vx-root .vx-h1,
+.vx-root .vx-line,
+.vx-root .vx-char {
+  color: #000000;
+  text-shadow: none;
+}
+.vx-root .vx-lede,
+.vx-root .vx-trust,
+.vx-root .hint {
+  color: #3a3a42;
+  text-shadow: none;
+}
+.vx-root .vx-trust li::before {
+  color: #000000;
+}
+.vx-root .vx-tag,
+.vx-root .vx-quote {
+  border-color: rgba(0, 0, 0, 0.14);
+  color: #000000;
+}
+.vx-root .vx-quote {
+  background: rgba(255, 255, 255, 0.85);
+}
+.vx-root .vx-quote .field label,
+.vx-root .vx-quote .legend {
+  color: #000000;
+}
+.vx-root .vx-quote .field input {
+  border-color: rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  color: #000000;
+}
+.vx-root .vx-quote .field input::placeholder {
+  color: #7a7a82;
+}
+.vx-root .vx-quote .field input:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(113, 0, 241, 0.25);
+}
+.vx-root .vx-quote .seg {
+  border-color: rgba(0, 0, 0, 0.18);
+  background: #f4f4f6;
+}
+.vx-root .vx-quote .seg label {
+  color: #3a3a42;
+}
+.vx-root .vx-quote .seg label:has(input:checked) {
+  background: #000000;
+  color: #ffffff;
+}
+.vx-root .vx-white,
+.vx-root .vx-btn.white,
+.vx-root .btn,
+.vx-root .btn:hover,
+.vx-root .vx-btn.white:hover {
+  background: #000000;
+  color: #ffffff;
+}
+.vx-root .btn.purple,
+.vx-root .ed-btn.purple,
+.vx-root .btn.big.purple {
+  background: #7100f1;
+  color: #ffffff;
+}
+.vx-root .vx-btn.glass,
+.vx-root .btn.line {
+  background: transparent;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+.vx-root .vx-btn.glass:hover,
+.vx-root .btn.line:hover {
+  background: #000000;
+  color: #ffffff;
+}
+.vx-root .btn.ghost {
+  color: #3a3a42;
+}
+.vx-root .strip b {
+  background: none;
+  color: #000000;
+  -webkit-text-fill-color: #000000;
+}
+.vx-root .ctaband {
+  background: linear-gradient(135deg, #f1f1f4, #e4e4ea);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #000000;
+}
+.vx-root .ctaband p {
+  color: #3a3a42;
+}
+.vx-root .tcard.feat {
+  border-color: #000000;
+  background: #f4f4f6;
+}
+.vx-root .tcard .tag {
+  background: #000000;
+  color: #ffffff;
+}
+.vx-root .card.ic .ico {
+  background: #f1f1f4;
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #000000;
+}
+.vx-root .steps3 li::before {
+  background: #f1f1f4;
+  border-color: rgba(0, 0, 0, 0.3);
+  color: #000000;
+}
+.vx-root .steps3 li {
+  border-image: linear-gradient(90deg, #000000, rgba(0, 0, 0, 0.1)) 1;
+}
+.vx-root .pill::before {
+  background: #000000;
+}
+.vx-root .chart svg [fill="#6b7280"] {
+  fill: #9a9aa3;
+}
+.vx-root .chart svg [fill="#fff"],
+.vx-root .chart svg [fill="#ffffff"] {
+  fill: #000000;
+}
+
+/* ---------- the editorial page ---------- */
+.ed-lang {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+}
+.ed-lang a {
+  color: #000000;
+}
+.ed-lang a[aria-current="true"] {
+  background: #000000;
+  color: #ffffff;
+}
+.ed-root .ed-stat-dark,
+.ed-root .ed-card.dark {
+  background: #f1f1f4;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.ed-root .ed-card.dark small,
+.ed-root .ed-stat-dark small {
+  color: #3a3a42;
+}
